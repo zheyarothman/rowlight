@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rowlight Cinema</title>
+<meta name="description" content="Sit in any seat of Hall 1 in 3D, watch the film from there, then reserve it.">
+<meta name="theme-color" content="#2a070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237d1220'/%3E%3Cpath d='M9 7h14v11H9zM6 15h4v9H6zM22 15h4v9h-4zM9 20h14v5H9z' fill='%23f7e9e2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#films">Skip to films</a>
+<div id="stage" aria-hidden="true"></div>
+<div id="curtain-load"><p>Opening the hall…</p></div>
+
+<div id="site">
+  <header id="top">
+    <a class="logo" href="#home">Rowlight</a>
+    <nav aria-label="Main"><a href="#films">Films</a><a href="#hall">The hall</a><a href="#snacks">Snacks</a><a href="#visit">Visit</a></nav>
+    <button id="mine" class="quiet">My tickets</button>
+  </header>
+
+  <main>
+    <section id="home">
+      <div>
+        <h1>See the film from your seat before you book it</h1>
+        <p>Every seat in Hall 1 is here in 3D. Sit down, look around, and watch the screen from exactly where you will be.</p>
+        <button class="go" data-book>Choose a seat</button>
+      </div>
+    </section>
+
+    <section id="films" class="band">
+      <div class="head"><h2>Now showing</h2><div id="days" role="group" aria-label="Day"></div></div>
+      <div id="filmlist"></div>
+    </section>
+
+    <section id="hall" class="band">
+      <h2>One hall, 12 rows, every view measured</h2>
+      <p class="lead">Each row sits 36 cm above the one in front. Slide along the rows to see how the screen changes.</p>
+      <div class="cut">
+        <svg id="section" viewBox="0 0 1000 420" role="img" aria-label="Side view of the hall showing the line of sight from the chosen row"></svg>
+        <div class="cutside">
+          <label for="rowpick">Row <output id="rowname">F</output></label>
+          <input id="rowpick" type="range" min="0" max="11" value="5">
+          <dl id="rowfacts"></dl>
+          <button class="go" id="rowsit">Sit in this row</button>
+        </div>
+      </div>
+      <ul class="specs">
+        <li><b>15 m</b> screen, with masking that moves to fit each film</li>
+        <li><b>20</b> speakers around the walls and behind the screen</li>
+        <li><b>15</b> leather recliners across the back row</li>
+        <li><b>2</b> wheelchair bays in row A, step-free from the door</li>
+      </ul>
+    </section>
+
+    <section id="snacks" class="band">
+      <h2>Order at the bar, or add it to your seat</h2>
+      <div id="menu"></div>
+    </section>
+
+    <section id="visit" class="band">
+      <div>
+        <h2>Visit</h2>
+        <p>12 Lantern Street, Old Harbour<br>Tram 4 to Harbour Gate, then two minutes on foot</p>
+        <p>Doors open 30 minutes before the first film and close after the last one starts.</p>
+        <p>Phone 555 0142</p>
+        <p class="note">Rowlight is a sample cinema: address, prices and showtimes are examples.</p>
+      </div>
+      <div class="qa">
+        <details open><summary>Do I pay online?</summary><p>No. You reserve here and pay at the counter when you arrive. The site never asks for card details.</p></details>
+        <details><summary>Can I bring a wheelchair user and sit together?</summary><p>Yes. The bays in row A have a regular seat right beside them. Pick both on the seat map.</p></details>
+        <details><summary>How accurate is the 3D view?</summary><p>The camera sits at an adult's eye height, 1.24 m above the floor of that row, in the same model that the seat map is drawn from.</p></details>
+        <details><summary>Can I cancel?</summary><p>Open My tickets and choose Cancel. The seats are released straight away.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="band">
+    <p class="big">Rowlight</p>
+    <div><p>Films shown are open movies by the Blender Foundation, used under Creative Commons Attribution. Excerpts and trailers are re-encoded.</p>
+    <p>Sintel © Blender Foundation, durian.blender.org. Big Buck Bunny © Blender Foundation, peach.blender.org. Tears of Steel © Blender Foundation, mango.blender.org. Elephants Dream © Blender Foundation / Netherlands Media Art Institute, orange.blender.org. Caminandes: Gran Dillama © Blender Foundation, caminandes.com.</p></div>
+  </footer>
+</div>
+
+<div id="book" hidden>
+  <div id="hud">
+    <button id="leave" class="chip">Back to site</button>
+    <div id="views" role="group" aria-label="Camera"></div>
+    <div id="here" aria-live="polite"></div>
+    <div id="bar">
+      <button class="chip" id="play">Pause</button>
+      <button class="chip" id="sound" aria-pressed="false">Sound off</button>
+      <button class="chip" id="cur">Close curtain</button>
+      <button class="chip" id="ppl" aria-pressed="true">Audience on</button>
+      <label class="chip range">Lights <input id="lights" type="range" min="0" max="100" value="5"></label>
+      <label class="chip file" for="ownfilm">Play your own video<input id="ownfilm" type="file" accept="video/*"></label>
+      <label class="chip range">Quality <select id="quality"><option value="auto">Auto</option><option value="ultra">Ultra</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <button class="chip" id="full">Full screen</button>
+    </div>
+    <p id="hint"></p>
+  </div>
+  <aside id="panel" aria-label="Booking"></aside>
+</div>
+
+<dialog id="tickets"><div class="dhead"><h2>My tickets</h2><button class="quiet" id="closet">Close</button></div><div id="tlist"></div></dialog>
+<video id="film" playsinline loop muted hidden></video>
+<noscript><p style="padding:20px">This site needs JavaScript to draw the hall.</p></noscript>
+<script src="assets/app.js"></script>
+</body>
+</html>
